@@ -14,6 +14,8 @@ const bootSteps = [
   "Portfolio Ready",
 ];
 
+const bootStorageKey = "ruchita-portfolio-booted-v2";
+
 type BootLoaderProps = {
   show: boolean;
   onComplete: () => void;
@@ -37,7 +39,7 @@ export function BootLoader({ show, onComplete }: BootLoaderProps) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        sessionStorage.setItem("ruchita-portfolio-booted", "true");
+        sessionStorage.setItem(bootStorageKey, "true");
         onComplete();
       }
     };
@@ -79,7 +81,7 @@ export function BootLoader({ show, onComplete }: BootLoaderProps) {
     }, 0);
 
     const launchDelay = window.setTimeout(() => {
-      sessionStorage.setItem("ruchita-portfolio-booted", "true");
+      sessionStorage.setItem(bootStorageKey, "true");
       onComplete();
     }, 520);
 

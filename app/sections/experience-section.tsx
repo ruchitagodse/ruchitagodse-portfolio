@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -14,7 +15,8 @@ type Experience = {
   role: string;
   company: string;
   timeline: string;
-  logo: string;
+  logoSrc: string;
+  logoAlt: string;
   icon: LucideIcon;
   summary: string;
   skills: string[];
@@ -25,7 +27,8 @@ const experiences: Experience[] = [
     role: "Junior Software Developer",
     company: "Karuyaki Solutions",
     timeline: "April 2025 - Present",
-    logo: "KS",
+    logoSrc: "/karuyaki-logo.jpg",
+    logoAlt: "Karuyaki logo",
     icon: BriefcaseBusiness,
     summary:
       "Building scalable web applications, backend-connected workflows, integrations, and production-ready features.",
@@ -35,7 +38,8 @@ const experiences: Experience[] = [
     role: "Executive Trainee",
     company: "Karuyaki Solutions",
     timeline: "October 2024 - March 2025",
-    logo: "KS",
+    logoSrc: "/karuyaki-logo.jpg",
+    logoAlt: "Karuyaki logo",
     icon: Rocket,
     summary:
       "Worked on HRMS modules, reusable components, backend APIs, user management, and realtime workflows.",
@@ -45,7 +49,8 @@ const experiences: Experience[] = [
     role: "Intern",
     company: "UJust Connect",
     timeline: "July 2024 - September 2024",
-    logo: "UC",
+    logoSrc: "/ujustconnect-logo.png",
+    logoAlt: "UJustConnect logo",
     icon: GraduationCap,
     summary:
       "Contributed to referral, onboarding, meetings, subscriptions, wallet, rewards, and engagement features.",
@@ -62,7 +67,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden border-t border-white/[0.06] px-5 py-24 sm:px-8 lg:px-12"
+      className="relative overflow-hidden border-t border-white/[0.06] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_35%,rgba(34,211,238,0.08),transparent_30%),linear-gradient(180deg,#0a0a0a_0%,#071010_48%,#0a0a0a_100%)]" />
 
@@ -102,6 +107,8 @@ export function ExperienceSection() {
 
           <motion.a
             href="/Ruchita-Godse-Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
             variants={revealUp}
             transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
             className="group inline-flex items-center gap-2 text-sm font-semibold text-cyan-100 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-4 focus:ring-offset-[#0a0a0a]"
@@ -135,16 +142,22 @@ export function ExperienceSection() {
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/55 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
                 <div className="absolute right-[-4rem] top-[-4rem] h-44 w-44 rounded-full bg-cyan-300/10 blur-3xl" />
 
-                <div className="relative flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-cyan-200/18 bg-[#0b181a] text-base font-bold text-cyan-100 shadow-[0_0_30px_rgba(34,211,238,0.12)]">
-                      {experience.logo}
+                <div className="relative flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-cyan-200/18 bg-white p-1.5 shadow-[0_0_30px_rgba(34,211,238,0.12)]">
+                      <Image
+                        src={experience.logoSrc}
+                        alt={experience.logoAlt}
+                        fill
+                        sizes="56px"
+                        className="object-contain p-1"
+                      />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm font-medium text-zinc-500">
                         {experience.company}
                       </p>
-                      <h3 className="mt-1 text-xl font-semibold leading-tight text-white">
+                      <h3 className="mt-1 text-lg font-semibold leading-tight text-white sm:text-xl">
                         {experience.role}
                       </h3>
                     </div>
@@ -155,11 +168,11 @@ export function ExperienceSection() {
                   </div>
                 </div>
 
-                <div className="relative mt-6 flex items-center gap-3">
+                <div className="relative mt-6 flex flex-wrap items-center gap-3">
                   <span className="font-[family-name:var(--font-terminal)] text-xs text-cyan-200">
                     0{index + 1}
                   </span>
-                  <span className="h-px flex-1 bg-white/10" />
+                  <span className="h-px min-w-12 flex-1 bg-white/10" />
                   <span className="text-sm font-medium text-zinc-400">
                     {experience.timeline}
                   </span>
@@ -173,12 +186,12 @@ export function ExperienceSection() {
                   {experience.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#101010] px-3 py-1.5 text-xs font-medium text-zinc-300 transition group-hover:border-cyan-200/15"
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/10 bg-[#101010] px-3 py-1.5 text-xs font-medium text-zinc-300 transition group-hover:border-cyan-200/15"
                     >
                       {techIconMap[skill] ? (
                         <TechIcon name={techIconMap[skill]} className="h-3.5 w-3.5" />
                       ) : null}
-                      {skill}
+                      <span className="truncate">{skill}</span>
                     </span>
                   ))}
                 </div>

@@ -134,7 +134,7 @@ export function ToolkitSection() {
           <motion.div
             variants={revealUp}
             transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 grid grid-cols-2 gap-3"
+            className="mt-6 grid gap-3 sm:grid-cols-2"
           >
             {coreTools.map((tool, index) => (
               <motion.div
@@ -161,7 +161,7 @@ export function ToolkitSection() {
                     <TechIcon name={tool.icon} className="h-5 w-5" />
                   </span>
                 </div>
-                <div className="mt-3 flex gap-1.5">
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   {tool.tools.map((item) => (
                     <span
                       key={item}
@@ -177,6 +177,8 @@ export function ToolkitSection() {
 
           <motion.a
             href="/Ruchita-Godse-Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
             variants={revealUp}
             transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
             className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-100 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-4 focus:ring-offset-[#0a0a0a]"
@@ -207,7 +209,7 @@ export function ToolkitSection() {
               <Sparkles className="h-5 w-5 text-cyan-200" aria-hidden="true" />
             </div>
 
-            <div className="relative grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <div className="relative grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {stackGroups.map((group) => {
                 const Icon = group.icon;
 
@@ -234,12 +236,12 @@ export function ToolkitSection() {
                       {group.tools.map((tool) => (
                         <span
                           key={tool}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.045] px-2.5 py-1 text-xs font-medium text-zinc-300 transition group-hover:border-cyan-200/15"
+                          className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.045] px-2.5 py-1 text-xs font-medium text-zinc-300 transition group-hover:border-cyan-200/15"
                         >
                           {techIconMap[tool] ? (
                             <TechIcon name={techIconMap[tool]} className="h-3.5 w-3.5" />
                           ) : null}
-                          {tool}
+                          <span className="truncate">{tool}</span>
                         </span>
                       ))}
                     </div>

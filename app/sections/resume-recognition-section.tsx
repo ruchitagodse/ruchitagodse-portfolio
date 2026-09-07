@@ -77,6 +77,8 @@ export function ResumeRecognitionSection() {
 
             <a
               href="/Ruchita-Godse-Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
               className="group/button inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-zinc-950 transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
             >
               View Resume

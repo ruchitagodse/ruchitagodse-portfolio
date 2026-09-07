@@ -27,7 +27,7 @@ const socialLinks = [
   },
   {
     label: "LinkedIn",
-    href: "#",
+    href: "https://www.linkedin.com/in/ruchitagodse/",
     icon: LinkedInIcon,
   },
   {
@@ -39,7 +39,6 @@ const socialLinks = [
     label: "Resume",
     href: "/Ruchita-Godse-Resume.pdf",
     icon: Download,
-    download: true,
   },
 ];
 
@@ -92,7 +91,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pb-5 pt-24 sm:px-8 sm:pt-24 lg:px-12"
+      className="relative flex min-h-screen items-center overflow-hidden px-5 pb-8 pt-24 sm:px-8 sm:pb-5 sm:pt-24 lg:px-12"
     >
       <div className="absolute inset-0 overflow-hidden bg-[#061010]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_42%,rgba(34,211,238,0.18),transparent_28%),radial-gradient(circle_at_72%_34%,rgba(34,211,238,0.16),transparent_34%),linear-gradient(115deg,#071414_0%,#05070d_50%,#071016_100%)]" />
@@ -126,7 +125,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
           </motion.div>
 
           <motion.h1
-            className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-normal text-white sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem]"
+            className="max-w-3xl text-[2.65rem] font-semibold leading-[1.05] tracking-normal text-white min-[390px]:text-5xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem]"
             variants={{
               hidden: {},
               visible: { transition: { staggerChildren: 0.11 } },
@@ -171,7 +170,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
               hidden: {},
               visible: { transition: { staggerChildren: 0.1 } },
             }}
-            className="mt-7 flex flex-col gap-3 sm:flex-row"
+            className="mt-7 flex flex-col gap-3 min-[520px]:flex-row min-[520px]:flex-wrap"
           >
             <motion.a
               href="#projects"
@@ -179,7 +178,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
               whileHover={{ y: -2, scale: 1.015 }}
               whileTap={{ scale: 0.985 }}
               transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-cyan-300 px-5 text-sm font-semibold text-zinc-950 shadow-[0_0_34px_rgba(34,211,238,0.28)] transition duration-300 hover:bg-cyan-200 hover:shadow-[0_0_44px_rgba(34,211,238,0.38)] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#061010]"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-cyan-300 px-5 text-sm font-semibold text-zinc-950 shadow-[0_0_34px_rgba(34,211,238,0.28)] transition duration-300 hover:bg-cyan-200 hover:shadow-[0_0_44px_rgba(34,211,238,0.38)] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#061010] min-[520px]:flex-none"
             >
               Explore My Work
               <ArrowRight
@@ -193,14 +192,14 @@ export function HeroSection({ ready }: HeroSectionProps) {
               whileHover={{ y: -2, scale: 1.015 }}
               whileTap={{ scale: 0.985 }}
               transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-cyan-200/25 bg-white/[0.04] px-5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur transition duration-300 hover:border-cyan-200/45 hover:bg-white/[0.075] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#061010]"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-cyan-200/25 bg-white/[0.04] px-5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur transition duration-300 hover:border-cyan-200/45 hover:bg-white/[0.075] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#061010] min-[520px]:flex-none"
             >
               Let&apos;s Talk
             </motion.a>
             <motion.span
               variants={revealUp}
               transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 text-sm font-medium text-emerald-200 backdrop-blur"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 text-sm font-medium text-emerald-200 backdrop-blur min-[520px]:flex-none"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_18px_rgba(110,231,183,0.8)]" />
               Available for new roles
@@ -222,9 +221,16 @@ export function HeroSection({ ready }: HeroSectionProps) {
                 <motion.a
                   key={item.label}
                   href={item.href}
-                  download={item.download}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                  target={
+                    item.href.startsWith("http") || item.href.endsWith(".pdf")
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel={
+                    item.href.startsWith("http") || item.href.endsWith(".pdf")
+                      ? "noreferrer"
+                      : undefined
+                  }
                   variants={revealUp}
                   transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
                   className="group inline-flex items-center gap-2 text-sm transition hover:text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-4 focus:ring-offset-[#061010]"

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   Download,
   MapPin,
@@ -65,14 +66,21 @@ export function ProofSection() {
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/50 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
               <div className="absolute right-[-4rem] top-[-4rem] h-40 w-40 rounded-full bg-cyan-300/12 blur-3xl" />
 
-              <div className="relative flex items-start gap-4">
+              <div className="relative flex items-start gap-5">
                 <motion.div
-                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-cyan-200/20 bg-[#0b181a] text-2xl font-semibold text-cyan-100 shadow-[0_0_34px_rgba(34,211,238,0.14)]"
+                  className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-cyan-200/20 bg-[#0b181a] shadow-[0_0_34px_rgba(34,211,238,0.14)]"
                   animate={{ boxShadow: ["0 0 22px rgba(34,211,238,0.1)", "0 0 42px rgba(34,211,238,0.2)", "0 0 22px rgba(34,211,238,0.1)"] }}
                   transition={{ duration: 4.8, ease: "easeInOut", repeat: Infinity }}
                   aria-label="Ruchita Godse"
                 >
-                  RG
+                  <Image
+                    src="/ruchita-godse.jpeg"
+                    alt="Ruchita Godse"
+                    fill
+                    sizes="96px"
+                    className="scale-[1.45] object-cover object-[49%_38%]"
+                    priority={false}
+                  />
                 </motion.div>
 
                 <div className="min-w-0">
@@ -104,7 +112,8 @@ export function ProofSection() {
               <div className="relative mt-6">
                 <a
                   href="/Ruchita-Godse-Resume.pdf"
-                  download
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.055] px-4 text-sm font-semibold text-white transition duration-300 hover:border-cyan-200/25 hover:bg-white/[0.09] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />

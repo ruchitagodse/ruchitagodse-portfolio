@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Download,
+  Globe2,
   Mail,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
@@ -13,13 +14,13 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 const footerLinks = [
   { label: "GitHub", href: "https://github.com/ruchitagodse", icon: GitHubIcon },
-  { label: "LinkedIn", href: "#", icon: LinkedInIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ruchitagodse/", icon: LinkedInIcon },
   { label: "Email", href: "mailto:ruchitagodse217@gmail.com", icon: Mail },
+  { label: "Portfolio", href: "https://ruchitagodse-portfolio.vercel.app/", icon: Globe2 },
   {
     label: "Resume",
     href: "/Ruchita-Godse-Resume.pdf",
     icon: Download,
-    download: true,
   },
 ];
 
@@ -39,7 +40,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/[0.06] px-5 py-24 sm:px-8 lg:px-12"
+      className="relative border-t border-white/[0.06] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(34,211,238,0.09),transparent_35%)]" />
 
@@ -50,7 +51,7 @@ export function ContactSection() {
         viewport={{ once: true, amount: 0.35 }}
         transition={{ staggerChildren: 0.1 }}
       >
-        <div className="relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] px-6 py-12 text-center shadow-[0_30px_110px_rgba(0,0,0,0.18)] sm:px-10 sm:py-16 lg:px-14">
+        <div className="relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] px-5 py-11 text-center shadow-[0_30px_110px_rgba(0,0,0,0.18)] sm:px-10 sm:py-16 lg:px-14">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/60 to-transparent" />
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/10 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -97,7 +98,7 @@ export function ContactSection() {
             <motion.h2
               variants={revealUp}
               transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto mt-7 max-w-3xl text-4xl font-semibold leading-tight tracking-normal text-white sm:text-5xl lg:text-6xl"
+              className="mx-auto mt-7 max-w-3xl text-3xl font-semibold leading-tight tracking-normal text-white sm:text-5xl lg:text-6xl"
             >
               Have an idea worth building?
             </motion.h2>
@@ -116,7 +117,7 @@ export function ContactSection() {
                 hidden: {},
                 visible: { transition: { staggerChildren: 0.1 } },
               }}
-              className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"
+              className="mt-9 flex flex-col justify-center gap-3 min-[520px]:flex-row"
             >
               <motion.a
                 href="mailto:ruchitagodse217@gmail.com"
@@ -124,7 +125,7 @@ export function ContactSection() {
                 whileHover={{ y: -2, scale: 1.015 }}
                 whileTap={{ scale: 0.985 }}
                 transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-zinc-950 transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-zinc-950 transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a] min-[520px]:flex-none"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Send Me a Message
@@ -135,12 +136,13 @@ export function ContactSection() {
               </motion.a>
               <motion.a
                 href="/Ruchita-Godse-Resume.pdf"
-                download
+                target="_blank"
+                rel="noreferrer"
                 variants={revealUp}
                 whileHover={{ y: -2, scale: 1.015 }}
                 whileTap={{ scale: 0.985 }}
                 transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.045] px-5 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-white/24 hover:bg-white/[0.075] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.045] px-5 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-white/24 hover:bg-white/[0.075] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a] min-[520px]:flex-none"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download Resume
@@ -164,13 +166,21 @@ export function ContactSection() {
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div>
+          <div className="max-w-sm">
             <p className="font-semibold text-white">Ruchita Godse</p>
-            <p className="mt-1 text-zinc-400">Full Stack Developer</p>
-            <p className="mt-1">Building, learning, and shipping.</p>
+            <p className="mt-1 text-zinc-400">React & Next.js Developer</p>
+            <a
+              href="https://ruchitagodse-portfolio.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex items-center gap-2 text-zinc-500 transition hover:text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-4 focus:ring-offset-[#0a0a0a]"
+            >
+              <Globe2 className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
+              ruchitagodse-portfolio.vercel.app
+            </a>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 lg:justify-end">
             {footerLinks.map((link) => {
               const Icon = link.icon;
 
@@ -178,12 +188,19 @@ export function ContactSection() {
                 <motion.a
                   key={link.label}
                   href={link.href}
-                  download={link.download}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                  target={
+                    link.href.startsWith("http") || link.href.endsWith(".pdf")
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel={
+                    link.href.startsWith("http") || link.href.endsWith(".pdf")
+                      ? "noreferrer"
+                      : undefined
+                  }
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-sm text-zinc-300 transition hover:border-cyan-200/25 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 text-sm font-medium text-zinc-300 transition hover:border-cyan-200/25 hover:bg-cyan-200/[0.045] hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
                 >
                   <Icon className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
                   {link.label}

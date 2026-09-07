@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { GitHubIcon, TechIcon, techIconMap } from "../components/brand-icons";
 
 type ProjectLink = {
@@ -66,12 +67,12 @@ const projects: Project[] = [
     tech: ["Next.js", "Firebase", "SCSS", "Docker"],
     icon: PanelTop,
     accentIcon: ShieldCheck,
-    links: [{ label: "GitHub Profile", href: "https://github.com/ruchitagodse" }],
+    links: [{ label: "GitHub Repo", href: "https://github.com/ruchitagodse/MultiTenantHRMS" }],
     caseStudy: {
       problem:
         "HR teams needed a centralized way to manage daily operations across organizations while keeping access and data separated.",
       built:
-        "A multi-tenant HRMS platform with organization-aware workflows for attendance, leave, salary, policies, employee records, project tracking, authentication, and role-based access.",
+        "A multi-tenant HRMS platform with organization-level RBAC, isolated company workflows, attendance, leave, salary, policy, employee record, project-tracking, authentication, realtime updates, and Jira-integrated task management modules.",
       functionality: [
         "Multi-tenant organization architecture",
         "Attendance, leave, salary, policy, and employee workflows",
@@ -80,11 +81,11 @@ const projects: Project[] = [
         "Automated HR workflows",
       ],
       approach:
-        "Built with Next.js, Firebase, SCSS, and Docker-based development readiness. Additional technical details can be expanded here as the case study is refined.",
+        "Built with Next.js, Firebase, SCSS, Jira integration, and Docker-based deployment readiness so the application could support structured HR workflows across multiple teams.",
       challenges:
         "Editable placeholder: add specific challenges such as tenant isolation, access rules, realtime synchronization, or HR workflow complexity.",
       outcome:
-        "Successfully deployed and adopted across multiple teams to streamline HR operations.",
+        "Successfully deployed and adopted across multiple teams, helping streamline daily HR operations and project coordination.",
       technologies: ["Next.js", "Firebase", "SCSS", "Docker", "Jira Integration"],
     },
   },
@@ -106,12 +107,12 @@ const projects: Project[] = [
     tech: ["Next.js", "Firebase", "Tailwind CSS"],
     icon: Network,
     accentIcon: CreditCard,
-    links: [{ label: "GitHub Profile", href: "https://github.com/ruchitagodse" }],
+    links: [{ label: "GitHub Repo", href: "https://github.com/ruchitagodse/UJB" }],
     caseStudy: {
       problem:
         "Business communities needed one place to manage referrals, networking, events, payments, rewards, communication, and member engagement.",
       built:
-        "A centralized business networking and event platform with referral management, subscriptions, invoices, wallet calculations, meetings, events, community interaction, notifications, and analytics dashboards.",
+        "A centralized business networking and event platform with referral management, invoice generation, wallet calculations, subscriptions, rewards, meetings, events, automated communication, Instagram-style content posting, community interaction, notifications, and analytics dashboards.",
       functionality: [
         "Referral management and business networking",
         "Meeting scheduling and networking events",
@@ -120,11 +121,11 @@ const projects: Project[] = [
         "Content posting, community interaction, notifications, and analytics",
       ],
       approach:
-        "Built with Next.js, Firebase, and Tailwind CSS. Additional architecture and implementation notes can be expanded as the case study evolves.",
+        "Built with Next.js, Firebase, and Tailwind CSS to support member workflows across networking, payments, rewards, content, and analytics.",
       challenges:
         "Editable placeholder: add specific challenges such as reward logic, event workflows, payment states, notifications, or scaling community features.",
       outcome:
-        "Scaled the platform to support 600+ users and multiple business communities.",
+        "Scaled the platform to support 600+ users across business networking and community engagement workflows.",
       technologies: ["Next.js", "Firebase", "Tailwind CSS"],
     },
   },
@@ -137,6 +138,10 @@ const projectStats = [
 ];
 
 const visualIcons = [Layers3, LockKeyhole, CalendarDays, DatabaseZap, UsersRound, Boxes];
+const systemMapNodes = {
+  hrms: ["Auth", "HRMS", "Jira", "Reports"],
+  network: ["Members", "Wallet", "Events", "Analytics"],
+};
 
 const revealUp = {
   hidden: { opacity: 0, y: 24 },
@@ -145,6 +150,9 @@ const revealUp = {
 
 function ProjectVisual({ project, index }: { project: Project; index: number }) {
   const AccentIcon = project.accentIcon;
+  const nodes = project.name.includes("HRMS")
+    ? systemMapNodes.hrms
+    : systemMapNodes.network;
 
   return (
     <div className="relative min-h-[13.5rem] overflow-hidden rounded-lg border border-white/10 bg-[#080f11] p-3.5">
@@ -166,7 +174,7 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
         </span>
       </div>
 
-      <div className="relative mt-5 grid grid-cols-[0.88fr_1.12fr] gap-3">
+      <div className="relative mt-5 grid gap-3 sm:grid-cols-[0.88fr_1.12fr]">
         <div className="space-y-2">
           {project.features.slice(0, 3).map((feature, featureIndex) => {
             const Icon = visualIcons[featureIndex % visualIcons.length];
@@ -174,7 +182,7 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
             return (
               <motion.div
                 key={feature}
-                className="flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.045] px-3 py-2 text-xs font-medium text-zinc-300"
+                className="flex min-w-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.045] px-3 py-2 text-xs font-medium text-zinc-300"
                 animate={{ x: [0, featureIndex % 2 === 0 ? 4 : -3, 0] }}
                 transition={{
                   duration: 4.5 + featureIndex * 0.35,
@@ -183,7 +191,7 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
                 }}
               >
                 <Icon className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
-                <span className="truncate">{feature}</span>
+                  <span className="min-w-0 truncate">{feature}</span>
               </motion.div>
             );
           })}
@@ -197,28 +205,77 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
             <AccentIcon className="h-4 w-4 text-cyan-200" aria-hidden="true" />
           </div>
 
-          <div className="relative h-24">
-            {[0, 1, 2, 3].map((node) => (
-              <motion.span
-                key={node}
-                className={`absolute h-9 w-9 rounded-lg border border-cyan-200/20 bg-cyan-200/10 shadow-[0_0_24px_rgba(34,211,238,0.12)] ${
-                  node === 0
-                    ? "left-1 top-2"
-                    : node === 1
-                      ? "right-5 top-0"
-                      : node === 2
-                        ? "left-12 bottom-0"
-                        : "right-0 bottom-4"
-                }`}
-                animate={{ scale: [1, 1.06, 1], opacity: [0.72, 1, 0.72] }}
+          <div className="relative h-28 min-w-0">
+            <svg
+              className="absolute inset-0 h-full w-full"
+              viewBox="0 0 220 112"
+              fill="none"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M42 38 C82 18 118 18 162 36"
+                stroke="url(#system-line-a)"
+                strokeWidth="1"
+                strokeDasharray="5 7"
+                animate={{ pathLength: [0.25, 1, 0.25], opacity: [0.25, 0.85, 0.25] }}
+                transition={{ duration: 4.4, ease: "easeInOut", repeat: Infinity }}
+              />
+              <motion.path
+                d="M56 78 C92 58 126 58 178 78"
+                stroke="url(#system-line-b)"
+                strokeWidth="1"
+                strokeDasharray="5 7"
+                animate={{ pathLength: [0.2, 1, 0.2], opacity: [0.2, 0.78, 0.2] }}
                 transition={{
-                  duration: 3.8 + node * 0.45,
+                  duration: 5,
                   ease: "easeInOut",
                   repeat: Infinity,
                   delay: index * 0.2,
                 }}
               />
-            ))}
+              <defs>
+                <linearGradient id="system-line-a" x1="42" y1="38" x2="162" y2="36">
+                  <stop stopColor="#67e8f9" stopOpacity="0.12" />
+                  <stop offset="0.5" stopColor="#67e8f9" stopOpacity="0.95" />
+                  <stop offset="1" stopColor="#67e8f9" stopOpacity="0.12" />
+                </linearGradient>
+                <linearGradient id="system-line-b" x1="56" y1="78" x2="178" y2="78">
+                  <stop stopColor="#67e8f9" stopOpacity="0.12" />
+                  <stop offset="0.5" stopColor="#67e8f9" stopOpacity="0.7" />
+                  <stop offset="1" stopColor="#67e8f9" stopOpacity="0.12" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            {nodes.map((node, nodeIndex) => {
+              const Icon = visualIcons[nodeIndex % visualIcons.length];
+
+              return (
+              <motion.span
+                key={node}
+                className={`absolute inline-flex items-center gap-1.5 rounded-lg border border-cyan-200/20 bg-[#0b181a]/95 px-2 py-1.5 text-[0.68rem] font-semibold text-cyan-50 shadow-[0_0_24px_rgba(34,211,238,0.12)] backdrop-blur ${
+                  nodeIndex === 0
+                    ? "left-0 top-3"
+                    : nodeIndex === 1
+                      ? "right-2 top-0"
+                      : nodeIndex === 2
+                        ? "left-7 bottom-1"
+                        : "right-0 bottom-5"
+                }`}
+                animate={{ scale: [1, 1.06, 1], opacity: [0.72, 1, 0.72] }}
+                transition={{
+                  duration: 3.8 + nodeIndex * 0.45,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                  delay: index * 0.2,
+                }}
+              >
+                <Icon className="h-3 w-3 text-cyan-200" aria-hidden="true" />
+                {node}
+              </motion.span>
+              );
+            })}
+
             <motion.span
               className="absolute left-10 right-12 top-16 h-px bg-gradient-to-r from-cyan-200/20 via-cyan-200/80 to-cyan-200/20"
               animate={{ opacity: [0.25, 0.9, 0.25], scaleX: [0.9, 1, 0.9] }}
@@ -238,6 +295,11 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
 
 export function ProjectsSection() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!activeProject) {
@@ -251,21 +313,24 @@ export function ProjectsSection() {
     };
 
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeProject]);
 
   return (
-    <section
-      id="projects"
-      className="relative overflow-hidden border-t border-white/[0.06] px-5 py-16 sm:px-8 lg:px-12"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_12%,rgba(34,211,238,0.12),transparent_30%),linear-gradient(180deg,#0a0a0a_0%,#071010_48%,#0a0a0a_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:84px_84px] opacity-20 [mask-image:radial-gradient(circle_at_center,black,transparent_76%)]" />
+    <>
+      <section
+        id="projects"
+        className="relative overflow-hidden border-t border-white/[0.06] px-5 py-16 sm:px-8 lg:px-12"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_12%,rgba(34,211,238,0.12),transparent_30%),linear-gradient(180deg,#0a0a0a_0%,#071010_48%,#0a0a0a_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:84px_84px] opacity-20 [mask-image:radial-gradient(circle_at_center,black,transparent_76%)]" />
 
       <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:gap-10">
         <motion.div
@@ -319,7 +384,7 @@ export function ProjectsSection() {
         </motion.div>
 
         <motion.div
-          className="grid gap-4 xl:grid-cols-2"
+          className="grid min-w-0 gap-4 xl:grid-cols-2"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.12 }}
@@ -385,7 +450,7 @@ export function ProjectsSection() {
                       ))}
                     </div>
 
-                    <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row">
+                    <div className="mt-auto flex flex-col gap-3 pt-5 min-[520px]:flex-row">
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
@@ -425,10 +490,14 @@ export function ProjectsSection() {
         </motion.div>
       </div>
 
-      <AnimatePresence>
-        {activeProject ? (
+      </section>
+
+      {isMounted
+        ? createPortal(
+            <AnimatePresence>
+              {activeProject ? (
           <motion.div
-            className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 px-4 py-4 backdrop-blur-md sm:items-center"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/72 px-4 py-6 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -438,10 +507,10 @@ export function ProjectsSection() {
             onClick={() => setActiveProject(null)}
           >
             <motion.div
-              className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0d0d0d] p-5 shadow-2xl shadow-black/40 sm:p-7"
-              initial={{ opacity: 0, y: 28, scale: 0.98 }}
+              className="max-h-[calc(100vh-3rem)] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0d0d0d] p-5 shadow-2xl shadow-black/40 [scrollbar-color:rgba(103,232,249,0.45)_rgba(255,255,255,0.08)] [scrollbar-width:thin] sm:p-7"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 18, scale: 0.98 }}
+              exit={{ opacity: 0, y: 14, scale: 0.98 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(event) => event.stopPropagation()}
             >
@@ -518,8 +587,11 @@ export function ProjectsSection() {
               </div>
             </motion.div>
           </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </section>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
+    </>
   );
 }

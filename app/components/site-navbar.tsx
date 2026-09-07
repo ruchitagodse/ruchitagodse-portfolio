@@ -83,7 +83,8 @@ export function SiteNavbar({ ready, scrolled, activeSection }: SiteNavbarProps) 
         <div className="flex items-center gap-2">
           <a
             href="/Ruchita-Godse-Resume.pdf"
-            download
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-cyan-200/15 bg-cyan-200/[0.08] px-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-cyan-200/30 hover:bg-cyan-200/[0.12] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#061010]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
