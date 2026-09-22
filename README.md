@@ -1,16 +1,16 @@
 # Ruchita Godse — Frontend Developer Portfolio
 
-A personal developer portfolio built with Next.js to showcase my frontend development experience, projects, technical skills, and client work.
+A personal developer portfolio built with **Next.js** to showcase my frontend development experience, projects, technical skills, and client work.
 
 ## 🌐 Live Portfolio
 
-https://ruchitagodse-portfolio.vercel.app/
+[Visit my portfolio](https://ruchitagodse-portfolio.vercel.app/)
 
 ## 👩‍💻 About
 
 I'm a Frontend Developer with 2 years of professional experience building responsive and user-focused web applications using React.js and Next.js.
 
-My work focuses on reusable UI components, responsive design, API integration, state management, form handling, performance, and creating clean user experiences.
+My work focuses on reusable components, responsive design, API integration, state management, form handling, performance, accessibility, and creating clean user experiences.
 
 ## 🚀 Featured Projects
 
@@ -32,29 +32,23 @@ A responsive website developed for a charitable organization with dynamic conten
 
 **Tech:** React.js · Next.js · JavaScript · Sass · Razorpay
 
-### 💼 Client & Frontend Projects
-
-Additional frontend and client projects demonstrating responsive UI development, reusable components, API integration, and modern web development practices.
-
 ## 🛠️ Tech Stack
 
 ### Frontend
 
 - React.js
 - Next.js
-- JavaScript (ES6+)
+- JavaScript
+- TypeScript
 - HTML5
 - CSS3
 - SCSS / Sass
 - Responsive Web Design
 
-### State Management
+### State & Data
 
 - Redux Toolkit
 - Context API
-
-### Backend & Data
-
 - Firebase
 - Firestore
 - REST APIs
@@ -85,8 +79,16 @@ Additional frontend and client projects demonstrating responsive UI development,
 ## 📁 Project Structure
 
 ```text
-src/
-├── components/
-├── pages/
-├── styles/
-└── ...
+.
+├── app/
+│   ├── components/
+│   ├── ...
+│
+├── public/
+│   └── ...
+│
+├── package.json
+├── next.config.ts
+├── tsconfig.json
+├── eslint.config.mjs
+└── postcss.config.mjs
