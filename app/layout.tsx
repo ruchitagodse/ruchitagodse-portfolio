@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { siteUrl } from "./site-config";
 
 export const metadata: Metadata = {
-  title: "Ruchita Godse | React & Next.js Developer",
-  metadataBase: new URL("https://ruchitagodse-portfolio.vercel.app"),
+  title: "Ruchita Godse | Frontend Developer",
+  metadataBase: new URL(siteUrl),
   description:
-    "Ruchita Godse is a Mumbai-based React and Next.js Developer building multi-tenant HRMS platforms, Firebase workflows, and business networking products supporting 600+ users.",
+    "Ruchita Godse is a Mumbai-based Frontend Developer with 2+ years of experience in React, Next.js, and TypeScript, building CRM, HRMS, community, and booking applications.",
   applicationName: "Ruchita Godse Portfolio",
-  authors: [{ name: "Ruchita Godse", url: "https://ruchitagodse-portfolio.vercel.app/" }],
+  authors: [{ name: "Ruchita Godse", url: `${siteUrl}/` }],
   creator: "Ruchita Godse",
   publisher: "Ruchita Godse",
   keywords: [
     "Ruchita Godse",
     "React Developer",
     "Next.js Developer",
-    "Frontend Engineer",
+    "Frontend Developer",
     "Mumbai Developer",
     "HRMS Platform",
     "Firebase",
@@ -22,32 +23,33 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
   openGraph: {
-    title: "Ruchita Godse | React & Next.js Developer",
+    title: "Ruchita Godse | Frontend Developer",
     description:
-      "Mumbai-based React and Next.js developer building multi-tenant HRMS platforms, Firebase workflows, and business networking products supporting 600+ users.",
-    url: "https://ruchitagodse-portfolio.vercel.app/",
+      "Ruchita Godse is a Mumbai-based Frontend Developer with 2+ years of experience in React, Next.js, and TypeScript, building CRM, HRMS, community, and booking applications.",
+    url: `${siteUrl}/`,
     siteName: "Ruchita Godse Portfolio",
     type: "website",
     locale: "en_IN",
     images: [
       {
-        url: "/og.svg",
+        url: "/og.png",
+        type: "image/png",
         width: 1200,
         height: 630,
-        alt: "Ruchita Godse portfolio preview",
+        alt: "Hi, I’m Ruchita. Frontend Developer working with React, Next.js, and TypeScript.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ruchita Godse | React & Next.js Developer",
+    title: "Ruchita Godse | Frontend Developer",
     description:
-      "React and Next.js developer building multi-tenant HRMS, Firebase workflows, and business networking products for 600+ users.",
-    images: ["/og.svg"],
+      "Ruchita Godse is a Mumbai-based Frontend Developer with 2+ years of experience in React, Next.js, and TypeScript, building CRM, HRMS, community, and booking applications.",
+    images: [{
+      url: "/og.png",
+      alt: "Hi, I’m Ruchita. Frontend Developer working with React, Next.js, and TypeScript.",
+    }],
   },
 };
 

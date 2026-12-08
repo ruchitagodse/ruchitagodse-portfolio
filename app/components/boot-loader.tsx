@@ -6,11 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const bootSteps = [
   "Loading Design System",
-  "Initializing React Runtime",
-  "Registering UI Components",
-  "Connecting Firebase Services",
-  "Loading Project Registry",
-  "Optimizing Experience",
+  "Initializing Portfolio Runtime",
   "Portfolio Ready",
 ];
 
@@ -56,7 +52,7 @@ export function BootLoader({ show, onComplete }: BootLoaderProps) {
     if (typedText.length < activeStep.length) {
       const typingDelay = window.setTimeout(() => {
         setTypedText(activeStep.slice(0, typedText.length + 1));
-      }, 18);
+      }, 10);
 
       return () => window.clearTimeout(typingDelay);
     }
@@ -64,7 +60,7 @@ export function BootLoader({ show, onComplete }: BootLoaderProps) {
     const completeDelay = window.setTimeout(() => {
       setCompletedSteps((current) => current + 1);
       setTypedText("");
-    }, completedSteps === bootSteps.length - 1 ? 260 : 95);
+    }, completedSteps === bootSteps.length - 1 ? 120 : 45);
 
     return () => window.clearTimeout(completeDelay);
   }, [activeStep, completedSteps, launching, show, typedText]);
@@ -83,7 +79,7 @@ export function BootLoader({ show, onComplete }: BootLoaderProps) {
     const launchDelay = window.setTimeout(() => {
       sessionStorage.setItem(bootStorageKey, "true");
       onComplete();
-    }, 520);
+    }, 260);
 
     return () => {
       window.clearTimeout(launchingDelay);
@@ -102,7 +98,7 @@ export function BootLoader({ show, onComplete }: BootLoaderProps) {
             y: -28,
             scale: 0.985,
             filter: "blur(10px)",
-            transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
           }}
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.09),transparent_38%)]" />
@@ -112,7 +108,7 @@ export function BootLoader({ show, onComplete }: BootLoaderProps) {
             className="relative w-full max-w-xl rounded-xl border border-white/10 bg-white/[0.035] p-4 shadow-[0_24px_90px_rgba(8,145,178,0.1)] backdrop-blur-xl sm:p-5"
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
               <span className="h-2 w-2 rounded-full bg-zinc-600" />

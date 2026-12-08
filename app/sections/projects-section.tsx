@@ -1,26 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Boxes,
-  CalendarDays,
-  CreditCard,
-  DatabaseZap,
-  Layers3,
-  Link2,
-  LockKeyhole,
-  Network,
-  PanelTop,
-  ShieldCheck,
-  Sparkles,
-  UsersRound,
-  X,
-  type LucideIcon,
-} from "lucide-react";
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { GitHubIcon, TechIcon, techIconMap } from "../components/brand-icons";
+import { ArrowUpRight, ArrowRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 type ProjectLink = {
   label: string;
@@ -43,555 +24,259 @@ type Project = {
   impact?: string;
   features: string[];
   tech: string[];
-  icon: LucideIcon;
-  accentIcon: LucideIcon;
   links: ProjectLink[];
   caseStudy: CaseStudy;
 };
 
 const projects: Project[] = [
   {
-    name: "Multi-Tenant HRMS Platform",
-    shortDescription:
-      "A multi-tenant HR platform built to bring everyday HR operations into one place.",
-    features: [
-      "Attendance",
-      "Leave Management",
-      "Employee Management",
-      "Salary",
-      "Policies",
-      "Project Tracking",
-      "RBAC",
-      "Real-Time Updates",
-    ],
-    tech: ["Next.js", "Firebase", "SCSS", "Docker"],
-    icon: PanelTop,
-    accentIcon: ShieldCheck,
-    links: [{ label: "GitHub Repo", href: "https://github.com/ruchitagodse/MultiTenantHRMS" }],
+    name: "ExcelCars - Car Dealership CRM",
+    shortDescription: "Client project: owned end-to-end development, delivery, and maintenance of a dealership CRM.",
+    features: ["Lead Management", "Vehicle Inventory", "Loan Processing", "Insurance", "Registration", "Reports"],
+    tech: ["Next.js", "React.js", "TypeScript", "PostgreSQL", "Prisma", "NextAuth.js"],
+    links: [],
     caseStudy: {
-      problem:
-        "HR teams needed a centralized way to manage daily operations across organizations while keeping access and data separated.",
-      built:
-        "A multi-tenant HRMS platform with organization-level RBAC, isolated company workflows, attendance, leave, salary, policy, employee record, project-tracking, authentication, realtime updates, and Jira-integrated task management modules.",
-      functionality: [
-        "Multi-tenant organization architecture",
-        "Attendance, leave, salary, policy, and employee workflows",
-        "Project tracking and Jira integration",
-        "Authentication, RBAC, and real-time updates",
-        "Automated HR workflows",
-      ],
-      approach:
-        "Built with Next.js, Firebase, SCSS, Jira integration, and Docker-based deployment readiness so the application could support structured HR workflows across multiple teams.",
-      challenges:
-        "Editable placeholder: add specific challenges such as tenant isolation, access rules, realtime synchronization, or HR workflow complexity.",
-      outcome:
-        "Successfully deployed and adopted across multiple teams, helping streamline daily HR operations and project coordination.",
-      technologies: ["Next.js", "Firebase", "SCSS", "Docker", "Jira Integration"],
+      problem: "A lead could arrive through the dealership website, CarDekho, or Justdial. Staff needed to assign it, track the follow-up, and connect the sale to inventory, finance, insurance, and registration.",
+      built: "I owned ExcelCars from development through delivery and ongoing maintenance. I built the lead, inventory, insurance, loan, and registration modules, along with dashboards and role-based access.",
+      functionality: ["Lead capture from the website, CarDekho, and Justdial", "Staff assignment and follow-up tracking", "Vehicle inventory, loan processing, insurance renewals, and registration", "WhatsApp and email integration, reminders, and delivery tracking", "Dashboards and Excel reports"],
+      approach: "The application uses PostgreSQL and Prisma for its data layer and NextAuth.js for authentication. WhatsApp and email integrations support reminders and delivery tracking; dashboards and Excel exports support reporting.",
+      challenges: "The main complexity was connecting the handoffs: lead source, staff assignment, follow-up, and the operational steps around a vehicle sale. These workflows had to work alongside role-based access.",
+      outcome: "Delivered a dealership CRM covering the path from lead capture to vehicle delivery, and continued maintaining it after release.",
+      technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "NextAuth.js"],
     },
   },
   {
-    name: "Centralized Business Networking & Event Platform",
-    shortDescription:
-      "A business networking platform connecting referrals, events, subscriptions, communication, rewards, and community engagement in one ecosystem.",
-    impact: "600+ users",
-    features: [
-      "Networking",
-      "Referrals",
-      "Events",
-      "Subscriptions",
-      "Payments",
-      "Rewards",
-      "Community",
-      "Analytics",
-    ],
-    tech: ["Next.js", "Firebase", "Tailwind CSS"],
-    icon: Network,
-    accentIcon: CreditCard,
+    name: "UJustGrow - Multi-Tenant HRMS",
+    shortDescription: "Team project: contributed to a multi-tenant HRMS as part of a 3-developer team.",
+    impact: "200+ employees · 3 organizations",
+    features: ["Recruitment", "Onboarding", "Attendance", "Leave", "Offboarding", "RBAC"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Firebase", "Redis", "Docker"],
+    links: [{ label: "GitHub Repo", href: "https://github.com/ruchitagodse/MultiTenantHRMS" }],
+    caseStudy: {
+      problem: "Three organizations needed HR workflows in one platform while keeping each organization's access and data separate. Attendance also had to account for late logins, work locations, breaks, and regularization.",
+      built: "As one of three developers, I contributed to recruitment, onboarding, attendance, leave, offboarding, and reporting. My work also included WhatsApp leave-update automation.",
+      functionality: ["Candidates, requisitions, interviews, offers, contracts, and hiring finance", "Break reasons, work locations, late-login reasons, and attendance regularization", "Leave reports and WhatsApp leave updates", "Exit cases, clearance, documents, and employee profiles", "Push notifications and PWA support"],
+      approach: "The team combined organization-level access controls and tenant isolation with employee lifecycle workflows. Push notifications and PWA support extended the employee-facing experience.",
+      challenges: "Attendance required more than a present-or-absent state. The product supports break reasons, work locations, late-login reasons, regularization, and leave reports alongside organization-specific access.",
+      outcome: "The team-built HRMS is used by 200+ employees across 3 organizations.",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Firebase", "Redis", "Docker"],
+    },
+  },
+  {
+    name: "UJB CRM",
+    shortDescription: "Team project: built frontend interfaces, REST APIs, referrals, wallet workflows, and automation for a community platform.",
+    impact: "600+ community users",
+    features: ["Referrals", "Rewards", "Wallet", "Prospects", "Events", "Automation"],
+    tech: ["Next.js", "React.js", "JavaScript", "Firebase", "Firestore", "WhatsApp API", "EmailJS"],
     links: [{ label: "GitHub Repo", href: "https://github.com/ruchitagodse/UJB" }],
     caseStudy: {
-      problem:
-        "Business communities needed one place to manage referrals, networking, events, payments, rewards, communication, and member engagement.",
-      built:
-        "A centralized business networking and event platform with referral management, invoice generation, wallet calculations, subscriptions, rewards, meetings, events, automated communication, Instagram-style content posting, community interaction, notifications, and analytics dashboards.",
-      functionality: [
-        "Referral management and business networking",
-        "Meeting scheduling and networking events",
-        "Subscriptions, invoice generation, payments, and wallet calculations",
-        "Points and rewards redemption",
-        "Content posting, community interaction, notifications, and analytics",
-      ],
-      approach:
-        "Built with Next.js, Firebase, and Tailwind CSS to support member workflows across networking, payments, rewards, content, and analytics.",
-      challenges:
-        "Editable placeholder: add specific challenges such as reward logic, event workflows, payment states, notifications, or scaling community features.",
-      outcome:
-        "Scaled the platform to support 600+ users across business networking and community engagement workflows.",
-      technologies: ["Next.js", "Firebase", "Tailwind CSS"],
+      problem: "Referrals, rewards, wallet balances, prospect follow-ups, and member communication all formed part of the same community workflow. The platform needed to connect those tasks with events and member content.",
+      built: "I contributed 114 commits as part of the team: frontend interfaces, REST APIs, referral and wallet workflows, lead nurturing, authorization checks, and role-management screens.",
+      functionality: ["Referral tracking, reward calculations, and points-based incentives", "Wallet workflows and payment reporting", "Prospect assessments, follow-ups, feedback, and onboarding", "Email and WhatsApp communication, birthday and festival automation", "Events, content, profiles, bank-detail encryption, and Excel data migration"],
+      approach: "Scheduled Firebase automation handled recurring communication. Email and WhatsApp supported onboarding and follow-ups, while Excel-based migration and reconciliation utilities supported data work.",
+      challenges: "Reward calculations, wallet workflows, and payment reports needed to sit alongside authorization and role management. Data migration also required reconciliation rather than simply importing rows.",
+      outcome: "Contributed to a community platform supporting 600+ users.",
+      technologies: ["Next.js", "React.js", "JavaScript", "Firebase", "Firestore", "WhatsApp API", "EmailJS"],
+    },
+  },
+  {
+    name: "StudioCalendar by PROSPERA",
+    shortDescription: "A Pilates studio booking system with credit-based memberships, scheduling, waitlists, and attendance.",
+    features: ["Bookings", "Memberships", "FIFO Waitlists", "Scheduling", "Attendance", "Role-Based Access"],
+    tech: ["Next.js", "React.js", "TypeScript", "Firebase", "Firestore"],
+    links: [{ label: "GitHub Repo", href: "https://github.com/ruchitagodse/pilatesstudiocalendar" }],
+    caseStudy: {
+      problem: "A class booking affects both the studio's available places and a member's credits. Rescheduling, full classes, and trainer conflicts added exceptions to that basic flow.",
+      built: "I built credit-based memberships, capacity checks, rescheduling, class schedules, trainer assignments, and attendance across role-based interfaces.",
+      functionality: ["Credit-based memberships and booking capacity checks", "Rescheduling with transactional updates", "FIFO waitlists with automatic promotion", "Class scheduling and trainer assignments", "Conflict prevention and attendance across role-based interfaces"],
+      approach: "Rescheduling uses transactional updates. Full classes use a first-in, first-out waitlist with automatic promotion, so a released place can go to the next person in line.",
+      challenges: "The central challenge was keeping credits, capacity, and waitlist order consistent when a booking changed, while also preventing scheduling conflicts.",
+      outcome: "Implemented the booking, membership, scheduling, and attendance workflows, including transactional rescheduling and automatic waitlist promotion.",
+      technologies: ["Next.js", "React.js", "TypeScript", "Firebase", "Firestore"],
     },
   },
 ];
 
-const projectStats = [
-  { label: "Verified Projects", value: "02" },
-  { label: "Users Supported", value: "600+" },
-  { label: "Primary Stack", value: "Next.js" },
+const projectNotes = [
+  {
+    title: "ExcelCars",
+    category: "Car dealership CRM",
+    role: "End-to-end ownership · Client project",
+    summary: "From a new lead to the keys changing hands.",
+    contribution: "I owned development, delivery, and maintenance, connecting lead capture, vehicle inventory, finance, and follow-ups in one place.",
+    detail: "Website, CarDekho & Justdial → lead assignment → follow-up → delivery",
+  },
+  {
+    title: "UJustGrow",
+    category: "Multi-tenant HRMS",
+    role: "3-developer team · Product contribution",
+    summary: "Making the working day a little simpler.",
+    contribution: "I contributed to recruitment, onboarding, attendance, leave, offboarding, and reporting, including WhatsApp leave updates.",
+    detail: "200+ employees across 3 organizations",
+  },
+  {
+    title: "UJB CRM",
+    category: "Business & community",
+    role: "Team project · 114 commits contributed",
+    summary: "Keeping a growing community connected.",
+    contribution: "I built frontend interfaces, REST APIs, referral and wallet workflows, role-management interfaces, and scheduled automation.",
+    detail: "A community platform supporting 600+ users",
+  },
+  {
+    title: "StudioCalendar",
+    category: "Pilates studio booking · by PROSPERA",
+    role: "Booking & scheduling application",
+    summary: "A place for every class. A fair waitlist.",
+    contribution: "I built credit-based memberships, capacity checks, transactional rescheduling, and FIFO waitlists with automatic promotion.",
+    detail: "Memberships, classes, trainers, and attendance",
+  },
 ];
-
-const visualIcons = [Layers3, LockKeyhole, CalendarDays, DatabaseZap, UsersRound, Boxes];
-const systemMapNodes = {
-  hrms: ["Auth", "HRMS", "Jira", "Reports"],
-  network: ["Members", "Wallet", "Events", "Analytics"],
-};
-
-const revealUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
-
-function ProjectVisual({ project, index }: { project: Project; index: number }) {
-  const AccentIcon = project.accentIcon;
-  const nodes = project.name.includes("HRMS")
-    ? systemMapNodes.hrms
-    : systemMapNodes.network;
-
-  return (
-    <div className="relative min-h-[13.5rem] overflow-hidden rounded-lg border border-white/10 bg-[#080f11] p-3.5">
-      <motion.div
-        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(103,232,249,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(103,232,249,0.06)_1px,transparent_1px)] bg-[size:42px_42px] opacity-40"
-        animate={{ backgroundPosition: ["0px 0px", "42px 42px"] }}
-        transition={{ duration: 18, ease: "linear", repeat: Infinity }}
-      />
-      <div className="absolute right-[-4rem] top-[-5rem] h-56 w-56 rounded-full bg-cyan-300/15 blur-3xl" />
-
-      <div className="relative flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-          <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-          <span className="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.75)]" />
-        </div>
-        <span className="rounded-full border border-cyan-200/15 bg-cyan-200/10 px-3 py-1 text-xs font-medium text-cyan-100">
-          Production flow
-        </span>
-      </div>
-
-      <div className="relative mt-5 grid gap-3 sm:grid-cols-[0.88fr_1.12fr]">
-        <div className="space-y-2">
-          {project.features.slice(0, 3).map((feature, featureIndex) => {
-            const Icon = visualIcons[featureIndex % visualIcons.length];
-
-            return (
-              <motion.div
-                key={feature}
-                className="flex min-w-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.045] px-3 py-2 text-xs font-medium text-zinc-300"
-                animate={{ x: [0, featureIndex % 2 === 0 ? 4 : -3, 0] }}
-                transition={{
-                  duration: 4.5 + featureIndex * 0.35,
-                  ease: "easeInOut",
-                  repeat: Infinity,
-                }}
-              >
-                <Icon className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
-                  <span className="min-w-0 truncate">{feature}</span>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="relative rounded-lg border border-white/10 bg-black/30 p-3">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
-              System Map
-            </p>
-            <AccentIcon className="h-4 w-4 text-cyan-200" aria-hidden="true" />
-          </div>
-
-          <div className="relative h-28 min-w-0">
-            <svg
-              className="absolute inset-0 h-full w-full"
-              viewBox="0 0 220 112"
-              fill="none"
-              aria-hidden="true"
-            >
-              <motion.path
-                d="M42 38 C82 18 118 18 162 36"
-                stroke="url(#system-line-a)"
-                strokeWidth="1"
-                strokeDasharray="5 7"
-                animate={{ pathLength: [0.25, 1, 0.25], opacity: [0.25, 0.85, 0.25] }}
-                transition={{ duration: 4.4, ease: "easeInOut", repeat: Infinity }}
-              />
-              <motion.path
-                d="M56 78 C92 58 126 58 178 78"
-                stroke="url(#system-line-b)"
-                strokeWidth="1"
-                strokeDasharray="5 7"
-                animate={{ pathLength: [0.2, 1, 0.2], opacity: [0.2, 0.78, 0.2] }}
-                transition={{
-                  duration: 5,
-                  ease: "easeInOut",
-                  repeat: Infinity,
-                  delay: index * 0.2,
-                }}
-              />
-              <defs>
-                <linearGradient id="system-line-a" x1="42" y1="38" x2="162" y2="36">
-                  <stop stopColor="#67e8f9" stopOpacity="0.12" />
-                  <stop offset="0.5" stopColor="#67e8f9" stopOpacity="0.95" />
-                  <stop offset="1" stopColor="#67e8f9" stopOpacity="0.12" />
-                </linearGradient>
-                <linearGradient id="system-line-b" x1="56" y1="78" x2="178" y2="78">
-                  <stop stopColor="#67e8f9" stopOpacity="0.12" />
-                  <stop offset="0.5" stopColor="#67e8f9" stopOpacity="0.7" />
-                  <stop offset="1" stopColor="#67e8f9" stopOpacity="0.12" />
-                </linearGradient>
-              </defs>
-            </svg>
-
-            {nodes.map((node, nodeIndex) => {
-              const Icon = visualIcons[nodeIndex % visualIcons.length];
-
-              return (
-              <motion.span
-                key={node}
-                className={`absolute inline-flex items-center gap-1.5 rounded-lg border border-cyan-200/20 bg-[#0b181a]/95 px-2 py-1.5 text-[0.68rem] font-semibold text-cyan-50 shadow-[0_0_24px_rgba(34,211,238,0.12)] backdrop-blur ${
-                  nodeIndex === 0
-                    ? "left-0 top-3"
-                    : nodeIndex === 1
-                      ? "right-2 top-0"
-                      : nodeIndex === 2
-                        ? "left-7 bottom-1"
-                        : "right-0 bottom-5"
-                }`}
-                animate={{ scale: [1, 1.06, 1], opacity: [0.72, 1, 0.72] }}
-                transition={{
-                  duration: 3.8 + nodeIndex * 0.45,
-                  ease: "easeInOut",
-                  repeat: Infinity,
-                  delay: index * 0.2,
-                }}
-              >
-                <Icon className="h-3 w-3 text-cyan-200" aria-hidden="true" />
-                {node}
-              </motion.span>
-              );
-            })}
-
-            <motion.span
-              className="absolute left-10 right-12 top-16 h-px bg-gradient-to-r from-cyan-200/20 via-cyan-200/80 to-cyan-200/20"
-              animate={{ opacity: [0.25, 0.9, 0.25], scaleX: [0.9, 1, 0.9] }}
-              transition={{ duration: 3.2, ease: "easeInOut", repeat: Infinity }}
-            />
-            <motion.span
-              className="absolute bottom-12 left-16 right-4 h-px rotate-[-18deg] bg-gradient-to-r from-cyan-200/10 via-cyan-200/70 to-cyan-200/10"
-              animate={{ opacity: [0.2, 0.8, 0.2], scaleX: [0.86, 1, 0.86] }}
-              transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function ProjectsSection() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!activeProject) {
-      return;
-    }
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setActiveProject(null);
-      }
-    };
-
+    const dialog = dialogRef.current;
+    if (!dialog || !activeProject) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
     return () => {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
     };
   }, [activeProject]);
 
   return (
-    <>
-      <section
-        id="projects"
-        className="relative overflow-hidden border-t border-white/[0.06] px-5 py-16 sm:px-8 lg:px-12"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_12%,rgba(34,211,238,0.12),transparent_30%),linear-gradient(180deg,#0a0a0a_0%,#071010_48%,#0a0a0a_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:84px_84px] opacity-20 [mask-image:radial-gradient(circle_at_center,black,transparent_76%)]" />
+    <section id="projects" className="px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-12 flex flex-col justify-between gap-5 border-t border-white/15 pt-6 sm:flex-row sm:items-end sm:gap-12">
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-cyan-200">01 / Selected work</p>
+            <h2 className="mt-5 text-4xl font-medium tracking-[-0.045em] text-white sm:text-5xl">A few things I&apos;ve built.</h2>
+          </div>
+          <p className="max-w-xs text-sm leading-7 text-zinc-400">Different products, real workflows.<br />Here&apos;s where I put my skills to work.</p>
+        </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:gap-10">
-        <motion.div
-          className="lg:sticky lg:top-28 lg:self-start"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ staggerChildren: 0.1 }}
-        >
-          <motion.p
-            variants={revealUp}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-200/12 bg-cyan-200/[0.055] px-3.5 py-1.5 text-sm font-medium text-cyan-100"
-          >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Selected Work
-          </motion.p>
-
-          <motion.h2
-            variants={revealUp}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 text-3xl font-semibold leading-tight tracking-normal text-white sm:text-4xl lg:text-[2.75rem]"
-          >
-            Selected product work.
-          </motion.h2>
-
-          <motion.p
-            variants={revealUp}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-md text-base leading-7 text-zinc-400"
-          >
-            Real platforms across HRMS, business networking, payments,
-            automation, and production workflows.
-          </motion.p>
-
-          <motion.div
-            variants={revealUp}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1"
-          >
-            {projectStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-lg border border-white/10 bg-white/[0.04] p-3.5"
-              >
-                <p className="text-xl font-semibold text-white">{stat.value}</p>
-                <p className="mt-1 text-sm text-zinc-500">{stat.label}</p>
-              </div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="grid min-w-0 gap-4 xl:grid-cols-2"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ staggerChildren: 0.12 }}
-        >
-          {projects.map((project, index) => {
-            const Icon = project.icon;
-
-            return (
-              <motion.article
-                key={project.name}
-                variants={revealUp}
-                transition={{ duration: 0.76, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-200/28 hover:bg-white/[0.055] sm:p-5"
-              >
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/55 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-                <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cyan-300/10 blur-3xl transition duration-500 group-hover:bg-cyan-300/14" />
-
-                <div className="relative grid gap-5">
-                  <ProjectVisual project={project} index={index} />
-
-                  <div className="flex flex-col">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-cyan-200/15 bg-cyan-200/10 text-cyan-100 shadow-[0_0_30px_rgba(34,211,238,0.1)]">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </div>
-                      {project.impact ? (
-                        <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-200">
-                          {project.impact}
-                        </span>
-                      ) : null}
-                    </div>
-
-                    <h3 className="mt-5 text-2xl font-semibold leading-tight text-white">
-                      {project.name}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-zinc-400">
-                      {project.shortDescription}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.features.slice(0, 6).map((feature) => (
-                        <span
-                          key={feature}
-                          className="rounded-full border border-white/10 bg-[#101010] px-2.5 py-1 text-xs text-zinc-300 transition group-hover:border-cyan-200/15"
-                        >
-                          {feature}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200/15 bg-cyan-200/[0.06] px-2.5 py-1 text-xs font-semibold text-cyan-100"
-                        >
-                          {techIconMap[tech] ? (
-                            <TechIcon name={techIconMap[tech]} className="h-3.5 w-3.5" />
-                          ) : null}
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mt-auto flex flex-col gap-3 pt-5 min-[520px]:flex-row">
-                      <button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
-                        className="group/button inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-zinc-950 transition duration-300 hover:bg-cyan-100 hover:shadow-[0_0_28px_rgba(34,211,238,0.2)] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
-                      >
-                        View Case Study
-                        <ArrowUpRight
-                          className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </button>
-
-                      {project.links.map((link) =>
-                        link.href ? (
-                          <a
-                            key={link.label}
-                            href={link.href}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.055] px-4 text-sm font-semibold text-white transition duration-300 hover:border-cyan-200/25 hover:bg-white/[0.09] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
-                          >
-                            {link.label.includes("GitHub") ? (
-                              <GitHubIcon className="h-4 w-4" aria-hidden="true" />
-                            ) : (
-                              <Link2 className="h-4 w-4" aria-hidden="true" />
-                            )}
-                            {link.label}
-                          </a>
-                        ) : null,
-                      )}
-                    </div>
+        {projects.map((project, index) => {
+          const note = projectNotes[index];
+          const featured = index === 0;
+          return (
+            <article key={project.name} className={featured ? "mb-10 grid overflow-hidden rounded-sm border border-white/10 lg:grid-cols-[1.05fr_1fr]" : "grid gap-5 border-t border-white/10 py-10 sm:grid-cols-[3rem_1fr] lg:grid-cols-[4rem_0.85fr_1.15fr] lg:gap-8 lg:py-12"}>
+              {featured ? (
+                <div className="flex min-h-72 flex-col justify-between bg-[#112326] p-7 sm:min-h-96 sm:p-10">
+                  <div className="flex items-center justify-between text-xs text-cyan-100/60"><span>FEATURED PROJECT</span><span>01 / 04</span></div>
+                  <div className="py-10">
+                    <p className="text-5xl font-medium tracking-[-0.06em] text-cyan-100 sm:text-7xl">ExcelCars<span className="text-cyan-400">.</span></p>
+                    <p className="mt-4 max-w-xs font-serif text-2xl italic leading-snug text-cyan-100/70">{note.summary}</p>
                   </div>
+                  <p className="max-w-sm border-t border-cyan-100/15 pt-5 text-xs leading-6 text-cyan-100/55">{note.detail}</p>
                 </div>
-              </motion.article>
-            );
-          })}
-        </motion.div>
+              ) : (
+                <span className="pt-1 font-mono text-sm text-zinc-400">0{index + 1}</span>
+              )}
+
+              <div className={featured ? "flex flex-col justify-center bg-[#101112] p-7 sm:p-10" : "min-w-0"}>
+                <p className="text-xs leading-6 text-cyan-200/80">{note.category}</p>
+                <h3 className="mt-3 text-3xl font-medium tracking-[-0.035em] text-white sm:text-4xl">{featured ? "One CRM for the whole dealership." : note.title}</h3>
+                <p className="mt-4 text-xs leading-6 text-zinc-400">{note.role}</p>
+                {featured && <ProjectDetails project={project} note={note} onOpen={() => setActiveProject(project)} featured />}
+              </div>
+              {!featured && (
+                <div className="sm:col-start-2 lg:col-start-auto">
+                  <ProjectDetails project={project} note={note} onOpen={() => setActiveProject(project)} />
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
 
-      </section>
-
-      {isMounted
-        ? createPortal(
-            <AnimatePresence>
-              {activeProject ? (
-          <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/72 px-4 py-6 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="case-study-title"
-            onClick={() => setActiveProject(null)}
-          >
-            <motion.div
-              className="max-h-[calc(100vh-3rem)] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0d0d0d] p-5 shadow-2xl shadow-black/40 [scrollbar-color:rgba(103,232,249,0.45)_rgba(255,255,255,0.08)] [scrollbar-width:thin] sm:p-7"
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 14, scale: 0.98 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-200">
-                    Case Study
-                  </p>
-                  <h3
-                    id="case-study-title"
-                    className="mt-3 text-2xl font-semibold leading-tight text-white sm:text-3xl"
-                  >
-                    {activeProject.name}
-                  </h3>
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="case-study-title"
+        onClose={() => setActiveProject(null)}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+            'button, a[href], [tabindex="0"]',
+          );
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }}
+        onClick={(event) => { if (event.target === event.currentTarget) setActiveProject(null); }}
+        data-lenis-prevent
+        aria-modal="true"
+        className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-sm border border-white/15 bg-[#101112] p-6 text-zinc-200 backdrop:bg-black/85 sm:p-10"
+      >
+        {activeProject && (
+          <>
+            <div className="flex items-start justify-between gap-5 border-b border-white/10 pb-6">
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-cyan-200">Project notes</p>
+                <h2 id="case-study-title" className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">{activeProject.name}</h2>
+              </div>
+              <button type="button" onClick={() => setActiveProject(null)} aria-label="Close case study" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-300"><X className="h-5 w-5" aria-hidden="true" /></button>
+            </div>
+            <div className="space-y-7 py-7">
+              {[
+                ["The problem", activeProject.caseStudy.problem],
+                ["My contribution", activeProject.caseStudy.built],
+                ["Implementation", activeProject.caseStudy.approach],
+                ["The tricky part", activeProject.caseStudy.challenges],
+                ["The result", activeProject.caseStudy.outcome],
+              ].map(([title, body]) => (
+                <div key={title} className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                  <h3 className="text-sm font-medium text-white">{title}</h3>
+                  <p className="text-sm leading-7 text-zinc-400">{body}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(null)}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.055] text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.09] hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0d0d0d]"
-                  aria-label="Close case study"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
+              ))}
+              <div className="border-t border-white/10 pt-6">
+                <h3 className="text-sm font-medium">What the product does</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-zinc-400">
+                  {activeProject.caseStudy.functionality.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
               </div>
+              <p className="border-t border-white/10 pt-5 text-xs leading-6 text-cyan-200/70">{activeProject.caseStudy.technologies.join(" / ")}</p>
+            </div>
+          </>
+        )}
+      </dialog>
+    </section>
+  );
+}
 
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                {[
-                  ["Problem", activeProject.caseStudy.problem],
-                  ["What I Built", activeProject.caseStudy.built],
-                  ["Technical Approach", activeProject.caseStudy.approach],
-                  ["Challenges", activeProject.caseStudy.challenges],
-                  ["Outcome", activeProject.caseStudy.outcome],
-                ].map(([title, body]) => (
-                  <div
-                    key={title}
-                    className="rounded-lg border border-white/10 bg-white/[0.035] p-4"
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100">
-                      {title}
-                    </p>
-                    <p className="mt-3 text-sm leading-7 text-zinc-400">
-                      {body}
-                    </p>
-                  </div>
-                ))}
-
-                <div className="rounded-lg border border-white/10 bg-white/[0.035] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100">
-                    Key Functionality
-                  </p>
-                  <ul className="mt-3 grid gap-2 text-sm leading-6 text-zinc-400">
-                    {activeProject.caseStudy.functionality.map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-200" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {activeProject.caseStudy.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#101010] px-3 py-1.5 text-xs text-zinc-300"
-                  >
-                    {techIconMap[tech] ? (
-                      <TechIcon name={techIconMap[tech]} className="h-3.5 w-3.5" />
-                    ) : null}
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-              ) : null}
-            </AnimatePresence>,
-            document.body,
-          )
-        : null}
-    </>
+function ProjectDetails({ project, note, onOpen, featured = false }: {
+  project: Project;
+  note: (typeof projectNotes)[number];
+  onOpen: () => void;
+  featured?: boolean;
+}) {
+  return (
+    <div>
+      <p className="mt-4 max-w-xl text-sm leading-7 text-zinc-400">{note.contribution}</p>
+      {!featured && <p className="mt-4 text-sm text-zinc-200">{note.detail}</p>}
+      <p className="mt-5 text-xs leading-6 text-zinc-400">{project.tech.slice(0, featured ? 6 : 5).join(" / ")}</p>
+      <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <button type="button" onClick={onOpen} aria-label={featured ? `Read the project story: ${note.title}` : `My contribution to ${note.title}`} className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium text-cyan-200 underline decoration-cyan-200/30 underline-offset-8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
+          {featured ? "Read the project story" : "My contribution"}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
+        </button>
+        {project.links.filter((link) => link.href).map((link) => (
+          <a key={link.href} href={link.href} target="_blank" rel="noreferrer" aria-label={`Source code for ${note.title} on GitHub`} className="inline-flex min-h-11 items-center gap-1 text-xs text-zinc-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
+            Source code <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }

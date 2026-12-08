@@ -1,95 +1,46 @@
-"use client";
+import { ArrowUpRight } from "lucide-react";
+import { SectionHeading } from "../components/section-heading";
 
-import { motion } from "framer-motion";
-import { ArrowRight, Award, FileText } from "lucide-react";
-
-const recognitionDates = ["Feb 2025", "Sep 2025"];
-
-const revealUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
+const education = [
+  {
+    qualification: "Bachelor of Engineering - Computer Engineering",
+    institution: "Mumbai University",
+    dates: "December 2021 - May 2024",
+    result: "CGPA: 7.57",
+  },
+  {
+    qualification: "Diploma in Information Technology",
+    institution: "Government Polytechnic Mumbai",
+    dates: "August 2018 - August 2021",
+    result: "81%",
+  },
+];
 
 export function ResumeRecognitionSection() {
   return (
-    <section className="relative border-t border-white/[0.06] px-5 py-24 sm:px-8 lg:px-12">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(34,211,238,0.07),transparent_34%)]" />
-
-      <motion.div
-        className="relative mx-auto grid max-w-7xl gap-4 lg:grid-cols-[0.72fr_1.28fr]"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ staggerChildren: 0.1 }}
-      >
-        <motion.article
-          variants={revealUp}
-          transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/25 hover:bg-white/[0.055]"
-        >
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/50 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-[#101010] text-cyan-200">
-            <Award className="h-5 w-5" aria-hidden="true" />
-          </div>
-
-          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-200">
-            Recognition
-          </p>
-          <h2 className="mt-4 text-2xl font-semibold leading-tight text-white">
-            Best Contributor of the Month
-          </h2>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {recognitionDates.map((date) => (
-              <span
-                key={date}
-                className="rounded-full border border-white/10 bg-[#101010] px-3 py-1.5 text-sm text-zinc-300"
-              >
-                {date}
-              </span>
+    <section className="px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading number="06" label="Education & recognition" title="Learning along the way." />
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+          <div>
+            {education.map((item) => (
+              <article key={item.qualification} className="border-b border-white/10 py-6 first:pt-0">
+                <p className="text-xs leading-6 text-zinc-400">{item.dates}</p>
+                <h3 className="mt-2 text-xl font-medium leading-snug tracking-tight text-zinc-200">{item.qualification}</h3>
+                <p className="mt-3 text-sm leading-7 text-zinc-400">{item.institution} <span className="text-zinc-400">/</span> {item.result}</p>
+              </article>
             ))}
+            <p className="mt-5 text-xs leading-6 text-zinc-400">Languages / English, Hindi, Marathi</p>
           </div>
-        </motion.article>
-
-        <motion.article
-          variants={revealUp}
-          transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/25 hover:bg-white/[0.055] sm:p-8"
-        >
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/50 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-          <div className="absolute right-0 top-0 h-56 w-56 translate-x-1/3 -translate-y-1/3 rounded-full bg-cyan-300/10 blur-3xl" />
-
-          <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-2xl">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-[#101010] text-cyan-200">
-                <FileText className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <p className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-200">
-                Resume
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight text-white sm:text-4xl">
-                Want the full story?
-              </h2>
-              <p className="mt-5 text-base leading-8 text-zinc-400">
-                Take a deeper look at my experience, education, and technical
-                background.
-              </p>
-            </div>
-
-            <a
-              href="/Ruchita-Godse-Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="group/button inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-zinc-950 transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
-            >
-              View Resume
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
-        </motion.article>
-      </motion.div>
+          <aside className="border-l border-cyan-200/25 pl-6 sm:pl-8">
+            <p className="text-xs uppercase tracking-[0.15em] text-cyan-200">A little recognition</p>
+            <h3 className="mt-5 max-w-xs font-serif text-3xl italic leading-snug text-zinc-200">Best Contributor<br />of the Month.</h3>
+            <p className="mt-5 text-sm text-zinc-400">Karuyaki Solutions</p>
+            <p className="mt-2 text-xs leading-6 text-zinc-400">February 2025 &amp; September 2025</p>
+            <a href="/Ruchita-Godse-Resume.pdf" target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm text-cyan-200 underline decoration-cyan-200/30 underline-offset-8 hover:text-white">Read my full resume <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+          </aside>
+        </div>
+      </div>
     </section>
   );
 }
