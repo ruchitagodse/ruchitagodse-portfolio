@@ -1,7 +1,5 @@
-"use client";
-
-import { ArrowUpRight, ArrowRight, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { CaseStudyDialog } from "../components/case-study-dialog";
 
 type ProjectLink = {
   label: string;
@@ -133,23 +131,6 @@ const projectNotes = [
 ];
 
 export function ProjectsSection() {
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || !activeProject) return;
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const previousOverflow = document.body.style.overflow;
-    dialog.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      dialog.close();
-      document.body.style.overflow = previousOverflow;
-      previousFocus?.focus();
-    };
-  }, [activeProject]);
-
   return (
     <section id="projects" className="px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
@@ -183,11 +164,11 @@ export function ProjectsSection() {
                 <p className="text-xs leading-6 text-cyan-200/80">{note.category}</p>
                 <h3 className="mt-3 text-3xl font-medium tracking-[-0.035em] text-white sm:text-4xl">{featured ? "One CRM for the whole dealership." : note.title}</h3>
                 <p className="mt-4 text-xs leading-6 text-zinc-400">{note.role}</p>
-                {featured && <ProjectDetails project={project} note={note} onOpen={() => setActiveProject(project)} featured />}
+                {featured && <ProjectDetails project={project} note={note} featured />}
               </div>
               {!featured && (
                 <div className="sm:col-start-2 lg:col-start-auto">
-                  <ProjectDetails project={project} note={note} onOpen={() => setActiveProject(project)} />
+                  <ProjectDetails project={project} note={note} />
                 </div>
               )}
             </article>
@@ -195,71 +176,13 @@ export function ProjectsSection() {
         })}
       </div>
 
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="case-study-title"
-        onClose={() => setActiveProject(null)}
-        onKeyDown={(event) => {
-          if (event.key !== "Tab") return;
-          const controls = event.currentTarget.querySelectorAll<HTMLElement>(
-            'button, a[href], [tabindex="0"]',
-          );
-          const first = controls[0];
-          const last = controls[controls.length - 1];
-          if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last?.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first?.focus();
-          }
-        }}
-        onClick={(event) => { if (event.target === event.currentTarget) setActiveProject(null); }}
-        data-lenis-prevent
-        aria-modal="true"
-        className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-sm border border-white/15 bg-[#101112] p-6 text-zinc-200 backdrop:bg-black/85 sm:p-10"
-      >
-        {activeProject && (
-          <>
-            <div className="flex items-start justify-between gap-5 border-b border-white/10 pb-6">
-              <div>
-                <p className="text-xs uppercase tracking-[0.16em] text-cyan-200">Project notes</p>
-                <h2 id="case-study-title" className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">{activeProject.name}</h2>
-              </div>
-              <button type="button" onClick={() => setActiveProject(null)} aria-label="Close case study" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-300"><X className="h-5 w-5" aria-hidden="true" /></button>
-            </div>
-            <div className="space-y-7 py-7">
-              {[
-                ["The problem", activeProject.caseStudy.problem],
-                ["My contribution", activeProject.caseStudy.built],
-                ["Implementation", activeProject.caseStudy.approach],
-                ["The tricky part", activeProject.caseStudy.challenges],
-                ["The result", activeProject.caseStudy.outcome],
-              ].map(([title, body]) => (
-                <div key={title} className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                  <h3 className="text-sm font-medium text-white">{title}</h3>
-                  <p className="text-sm leading-7 text-zinc-400">{body}</p>
-                </div>
-              ))}
-              <div className="border-t border-white/10 pt-6">
-                <h3 className="text-sm font-medium">What the product does</h3>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-zinc-400">
-                  {activeProject.caseStudy.functionality.map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-              </div>
-              <p className="border-t border-white/10 pt-5 text-xs leading-6 text-cyan-200/70">{activeProject.caseStudy.technologies.join(" / ")}</p>
-            </div>
-          </>
-        )}
-      </dialog>
     </section>
   );
 }
 
-function ProjectDetails({ project, note, onOpen, featured = false }: {
+function ProjectDetails({ project, note, featured = false }: {
   project: Project;
   note: (typeof projectNotes)[number];
-  onOpen: () => void;
   featured?: boolean;
 }) {
   return (
@@ -268,15 +191,46 @@ function ProjectDetails({ project, note, onOpen, featured = false }: {
       {!featured && <p className="mt-4 text-sm text-zinc-200">{note.detail}</p>}
       <p className="mt-5 text-xs leading-6 text-zinc-400">{project.tech.slice(0, featured ? 6 : 5).join(" / ")}</p>
       <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-        <button type="button" onClick={onOpen} aria-label={featured ? `Read the project story: ${note.title}` : `My contribution to ${note.title}`} className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium text-cyan-200 underline decoration-cyan-200/30 underline-offset-8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
-          {featured ? "Read the project story" : "My contribution"}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
-        </button>
+        <CaseStudyDialog
+          title={project.name}
+          triggerLabel={featured ? "Read the project story" : "My contribution"}
+          triggerAriaLabel={featured ? `Read the project story: ${note.title}` : `My contribution to ${note.title}`}
+        >
+          <ProjectStory project={project} />
+        </CaseStudyDialog>
         {project.links.filter((link) => link.href).map((link) => (
           <a key={link.href} href={link.href} target="_blank" rel="noreferrer" aria-label={`Source code for ${note.title} on GitHub`} className="inline-flex min-h-11 items-center gap-1 text-xs text-zinc-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
             Source code <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         ))}
       </div>
+    </div>
+  );
+}
+
+
+function ProjectStory({ project }: { project: Project }) {
+  return (
+    <div className="space-y-7 py-7">
+      {[
+        ["The problem", project.caseStudy.problem],
+        ["My contribution", project.caseStudy.built],
+        ["Implementation", project.caseStudy.approach],
+        ["The tricky part", project.caseStudy.challenges],
+        ["The result", project.caseStudy.outcome],
+      ].map(([title, body]) => (
+        <div key={title} className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
+          <h3 className="text-sm font-medium text-white">{title}</h3>
+          <p className="text-sm leading-7 text-zinc-400">{body}</p>
+        </div>
+      ))}
+      <div className="border-t border-white/10 pt-6">
+        <h3 className="text-sm font-medium">What the product does</h3>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-zinc-400">
+          {project.caseStudy.functionality.map((feature) => <li key={feature}>{feature}</li>)}
+        </ul>
+      </div>
+      <p className="border-t border-white/10 pt-5 text-xs leading-6 text-cyan-200/70">{project.caseStudy.technologies.join(" / ")}</p>
     </div>
   );
 }

@@ -8,36 +8,26 @@ export function PortfolioShell() {
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      const sections = [
-        "contact",
-        "experience",
-        "skills",
-        "approach",
-        "about",
-        "projects",
-        "home",
-      ];
-      const current =
-        sections.find((section) => {
-          const element = document.getElementById(section);
-
-          if (!element) {
-            return false;
-          }
-
-          return element.getBoundingClientRect().top <= 120;
-        }) ?? "home";
-
-      setActiveSection(current);
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", onScroll);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id]"));
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target.id);
+        else visible.delete(entry.target.id);
+      }
+      const current = sections.findLast((section) => visible.has(section.id));
+      if (current) setActiveSection(current.id);
+    }, { rootMargin: "-80px 0px -60% 0px" });
+
+    for (const section of sections) observer.observe(section);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return <SiteNavbar scrolled={scrolled} activeSection={activeSection} />;
